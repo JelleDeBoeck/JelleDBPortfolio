@@ -5,6 +5,7 @@
   cursor: default;
 }
 .sideproject-row .experiment-trigger {
+  position: relative;
   cursor: default;
 }
 .sideproject-row .experiment-name {
@@ -12,6 +13,37 @@
 }
 .sideproject-row .experiment-meta {
   flex-shrink: 0;
+}
+.sideproject-row.is-tappable .experiment-index {
+  visibility: hidden;
+}
+.sideproject-tap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 2px;
+  color: var(--fg);
+}
+.sideproject-tap::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+}
+.sideproject-tap[aria-expanded="true"]::after {
+  content: "−";
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.sideproject-tap:focus-visible {
+  outline-offset: -2px;
 }
 .sideproject-row:focus-visible {
   outline: 2px solid var(--purple);
@@ -40,6 +72,18 @@
 }
 .sideproject-panel[data-sp-panel="interstellar"] {
   background: #17243b;
+}
+.sideproject-panel.is-inline-preview {
+  position: relative;
+  inset: auto;
+  width: min(100%, 480px);
+  height: auto;
+  aspect-ratio: var(--preview-ratio);
+  margin: 0 auto 18px;
+  border-radius: 12px;
+}
+.sideproject-panel.is-inline-preview[data-sp-panel="interstellar"] {
+  width: min(100%, 260px);
 }
 .sideproject-panel video,
 .sideproject-panel img {
