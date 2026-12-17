@@ -1,0 +1,262 @@
+/* Extend the original portfolio components; keep its typography and spacing. */
+
+/* Selected-work tile: original PNGs, a plain surface, card rotation only. */
+.md-project .md-home-stage {
+  background: #114e3a;
+}
+.md-showcase .md-tile-composition {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(86%, 620px);
+  aspect-ratio: 1.65;
+}
+.md-showcase .md-tile-logo,
+.md-showcase .md-tile-mark {
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 18px 32px #18372424;
+  transition: transform 0.75s var(--ease);
+}
+.md-showcase .md-tile-logo {
+  left: 0;
+  top: 5%;
+  width: 79%;
+  height: 83%;
+  padding: 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-8deg);
+}
+.md-showcase .md-tile-logo > span {
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  color: #788273;
+}
+.md-showcase .md-tile-logo > img {
+  width: 87%;
+  height: auto;
+  margin-block: 10px;
+}
+.md-showcase .md-tile-logo > small {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #566450;
+}
+.md-showcase .md-tile-mark {
+  background: #5bba47;
+  right: 0;
+  bottom: -3%;
+  width: 33%;
+  height: 70%;
+  padding: 6%;
+  display: grid;
+  place-items: center;
+  transform: rotate(7deg);
+}
+.md-showcase .md-tile-mark img {
+  width: 100%;
+  height: auto;
+}
+.md-project:focus-visible .md-tile-logo {
+  transform: rotate(-3deg) translate(-5px, -4px);
+}
+.md-project:focus-visible .md-tile-mark {
+  transform: rotate(2deg) translate(9px, 4px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .md-project:hover .md-tile-logo {
+    transform: rotate(-3deg) translate(-5px, -4px);
+  }
+  .md-project:hover .md-tile-mark {
+    transform: rotate(2deg) translate(9px, 4px);
+  }
+}
+
+/* The project cover repeats the same two cards as the homepage tile. */
+.matchday-case .md-case-cover {
+  background: #114e3a;
+  color: #f0f0eb;
+}
+.matchday-case .md-case-cover .md-tile-composition {
+  width: min(86%, 760px);
+}
+
+/* Preserve the exploration row while placing the supplied marks on white. */
+.matchday-case .md-colour-details .route {
+  background: #fff;
+  color: #114e3a;
+}
+.matchday-case .md-colour-details .route > span {
+  color: #66745d;
+}
+.matchday-case .md-colour-details .route small {
+  color: #66745d;
+}
+.matchday-case .md-colour-details .route > img {
+  width: 155px;
+  height: 168px;
+  object-fit: contain;
+}
+.matchday-case .md-colour-details .md-route-final {
+  box-shadow: inset 0 3px #5bba47;
+}
+.matchday-case .md-colour-details .md-route-bright {
+  box-shadow: inset 0 3px #bddbb6;
+}
+.matchday-case .md-colour-details .md-route-deep {
+  box-shadow: inset 0 3px #758e72;
+}
+
+/* Same identity board as the original: logo, type, then three colour fields. */
+.matchday-case .md-identity .identity-lockup {
+  background: #5bba47;
+}
+.matchday-case .md-identity .identity-lockup > img {
+  width: 76%;
+  max-width: 470px;
+  height: auto;
+}
+.matchday-case .md-identity .identity-lockup > span {
+  color: #1c3e22;
+}
+.matchday-case .md-identity .identity-type {
+  background: #fff;
+  color: #252525;
+}
+.matchday-case .md-identity .identity-type > span,
+.matchday-case .md-identity .identity-type p {
+  color: #6d7565;
+}
+.matchday-case .md-identity .identity-colours > div:first-child {
+  background: #5bba47;
+  color: #18371e;
+}
+.matchday-case .md-identity .identity-colours > div:nth-child(2) {
+  background: #114e3a;
+  color: #fff;
+}
+.matchday-case .md-identity .identity-colours > div:last-child {
+  background: #333;
+  color: #fff;
+}
+
+/* Compact application row. */
+.matchday-case .md-application-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.matchday-case .md-mockup {
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.matchday-case .md-mockup-cutout {
+  background: #def1da;
+  padding: 12px 20px 0;
+}
+.matchday-case .md-mockup img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.matchday-case .md-mockup-photo img {
+  object-fit: cover;
+}
+
+/* Both logo states retain the white background required by the PNGs. */
+.matchday-case .md-logo-compare {
+  --split: 50%;
+  background: #fff;
+}
+.matchday-case .md-logo-compare .comparison-before,
+.matchday-case .md-logo-compare .comparison-after {
+  background: #fff;
+}
+.matchday-case .md-logo-compare .comparison-before img,
+.matchday-case .md-logo-compare .comparison-after img {
+  width: 56%;
+  max-width: 500px;
+  height: auto;
+}
+.matchday-case .md-logo-compare .comparison-tag {
+  color: #65715e;
+}
+.matchday-case .md-logo-compare .compare-divider {
+  background: #53614c55;
+}
+
+@media (max-width: 1100px) {
+  .matchday-case .md-application-row {
+    gap: 14px;
+  }
+  .matchday-case .md-mockup {
+    height: 250px;
+  }
+  .matchday-case .md-mockup-cutout {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .md-showcase .md-tile-composition,
+  .matchday-case .md-case-cover .md-tile-composition {
+    width: 86%;
+    max-width: 540px;
+  }
+  .md-showcase .md-tile-logo > span {
+    font-size: 7px;
+  }
+  .md-showcase .md-tile-logo > small {
+    font-size: 8px;
+  }
+  .matchday-case .case-contents {
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-inline: 18px;
+    scrollbar-width: thin;
+  }
+  .matchday-case .md-colour-details .route > img {
+    width: 130px;
+    height: 141px;
+  }
+  .matchday-case .md-application-row {
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+  .matchday-case .md-mockup {
+    width: 100%;
+    max-width: 390px;
+    height: 280px;
+    margin-inline: auto;
+  }
+  .matchday-case .md-logo-compare {
+    height: 300px;
+  }
+  .matchday-case .md-logo-compare .comparison-before img,
+  .matchday-case .md-logo-compare .comparison-after img {
+    width: 76%;
+  }
+}
+@media (max-width: 430px) {
+  .md-showcase .md-tile-logo > span {
+    font-size: 5px;
+  }
+  .md-showcase .md-tile-logo > small {
+    font-size: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-showcase .md-tile-logo,
+  .md-showcase .md-tile-mark {
+    transition: none;
+  }
+  .md-project:is(:hover, :focus-visible) .md-tile-logo {
+    transform: rotate(-8deg);
+  }
+  .md-project:is(:hover, :focus-visible) .md-tile-mark {
+    transform: rotate(7deg);
+  }
+}

@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PDC Career Mode — Darts game | Jelle De Boeck</title>
+    <meta
+      name="description"
+      content="A solo Electron darts career game by Jelle De Boeck. Play on your own dartboard, face level-adjusted opponents and build a career through tournaments, rankings and multiple seasons."
+    />
+    <meta name="theme-color" content="#101110" />
+    <link
+      rel="canonical"
+      href="https://jelledeboeck.github.io/projects/desktop-app.html"
+    />
+    <meta property="og:title" content="PDC Career Mode — Darts game | Jelle De Boeck" />
+    <meta
+      property="og:description"
+      content="A solo Electron darts career game by Jelle De Boeck. Play on your own dartboard, face level-adjusted opponents and build a career through tournaments, rankings and multiple seasons."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://jelledeboeck.github.io/projects/desktop-app.html"
+    />
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/case-media.css" />
+    <link rel="stylesheet" href="../css/pdc-career.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/case-media.js" defer></script>
+    <script src="../js/pdc-career.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "PDC Career Mode — Darts career game",
+        "description": "A solo Electron darts career game by Jelle De Boeck. Play on your own dartboard, face level-adjusted opponents and build a career through tournaments, rankings and multiple seasons.",
+        "url": "https://jelledeboeck.github.io/projects/desktop-app.html",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Jelle De Boeck"
+        },
+        "keywords": [
+          "Electron",
+          "TypeScript",
+          "Game development",
+          "Darts",
+          "Career simulation"
+        ]
+      }
+    </script>
+  </head>
+  <body class="project-page pdc-case">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="name" href="../index.html">Jelle De Boeck</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#work">
+          Work
+          <sup>03</sup>
+        </a>
+        <a href="../index.html#about">About</a>
+        <a class="nav-contact" href="mailto:deboeck07011@gmail.com">Contact ↗</a>
+      </nav>
+    </header>
+    <main id="main" class="case-main">
+      <header class="case-hero shell">
+        <a class="back-link" href="../index.html#work">← Selected work</a>
+        <div class="case-kicker">
+          <span>03 / DARTS CAREER GAME</span>
+          <span class="demo-label">PERSONAL PROJECT</span>
+        </div>
+        <h1>
+          Every throw.
+          <br />
+          A whole
+          <em>career.</em>
+        </h1>
+        <p class="case-intro">
+          A desktop darts game that turns sessions on your own dartboard into a multi-season
+          career. Choose a ranked player or replace one with yourself, enter your real
+          scores and face opponents adjusted to your level. Your results shape the rankings,
+          qualification and the seasons ahead.
+        </p>
+        <dl class="case-facts">
+          <div>
+            <dt>ROLE</dt>
+            <dd>Design &amp; development</dd>
+          </div>
+          <div>
+            <dt>YEAR</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>PROJECT</dt>
+            <dd>Solo personal project</dd>
+          </div>
+          <div>
+            <dt>STACK</dt>
+            <dd>Electron, TypeScript/TSX, CSS, Vite</dd>
+          </div>
+        </dl>
+        <div class="case-stage">
+          <div class="stage stage-desktop case-cover pdc-cover">
+            <div class="pdc-cover-frame">
+              <img
+                src="../assets/pdc-career/dashboard.webp"
+                width="1920"
+                height="1080"
+                alt="PDC Career Mode hub with the selected player, season, ranking, career earnings and links to the calendar, statistics, history, rankings and inbox."
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="media-caption">
+          <span>CAREER HUB</span>
+          <p>
+            The player, their position and the next step in the season, brought together in
+            one overview.
+          </p>
+        </div>
+      </header>
+      <nav class="case-contents" aria-label="On this page">
+        <a href="#game">The game</a>
+        <a href="#play">In motion</a>
+        <a href="#rankings">The season</a>
+        <a href="#inbox">Inbox</a>
+        <a href="#legacy">Career progress</a>
+        <a href="#build">Development</a>
+      </nav>
+      <article class="story shell">
+        <section class="story-section" id="game">
+          <div class="story-heading">
+            <span class="eyebrow">01 / THE GAME</span>
+            <h2>
+              Step into
+              <br />
+              <em>the circuit.</em>
+            </h2>
+            <p>
+              I built the game around playing real darts at home, with a professional career
+              continuing around each match. Start as an existing player or take a ranking
+              place yourself. The opening order follows the player roster, while everyone
+              starts with zero ranking prize money.
+            </p>
+          </div>
+          <div class="flow-board">
+            <div>
+              <span>01 / START</span>
+              <strong>Choose your player</strong>
+              <small>Take over a ranked player or create your own.</small>
+            </div>
+            <i aria-hidden="true">→</i>
+            <div>
+              <span>02 / SEASON</span>
+              <strong>Reach the next event</strong>
+              <small>Move through the calendar and enter eligible tournaments.</small>
+            </div>
+            <i aria-hidden="true">→</i>
+            <div>
+              <span>03 / MATCH</span>
+              <strong>Throw on your board</strong>
+              <small>Enter each visit and play against the dartbot.</small>
+            </div>
+            <i aria-hidden="true">→</i>
+            <div>
+              <span>04 / PROGRESS</span>
+              <strong>Build your career</strong>
+              <small>Results feed rankings, records and future qualification.</small>
+            </div>
+          </div>
+          <div class="pdc-screen-pair">
+            <figure class="pdc-screen" data-pdc-zoom tabindex="0">
+              <img
+                src="../assets/pdc-career/select-player.webp"
+                width="1920"
+                height="1080"
+                alt="Player selection with ranked darts players, a custom-player option and an AI difficulty setting."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="pdc-screen" data-pdc-zoom tabindex="0">
+              <img
+                src="../assets/pdc-career/calendar.webp"
+                width="1920"
+                height="1080"
+                alt="Season calendar with tournament dates, the next event and the simulation action."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="media-caption">
+            <span>START &amp; SCHEDULE</span>
+            <p>
+              Player selection sets up the career. The calendar follows the modelled
+              professional season and lets the player simulate forward to the next event.
+              Hover and hold over a screenshot to take a closer look.
+            </p>
+          </div>
+        </section>
+        <section class="story-section" id="play">
+          <div class="story-heading">
+            <span class="eyebrow">02 / IN MOTION</span>
+            <h2>
+              At your board.
+              <br />
+              <em>On the tour.</em>
+            </h2>
+            <p>
+              The player throws on a physical dartboard and enters their three-dart score.
+              The bot takes the opposing turn, with performance related to both the player’s
+              level and the opponent’s ranking. Higher-ranked opponents push towards the
+              player’s stronger level; mid-table opponents sit closer to their average.
+            </p>
+          </div>
+          <div class="prototype pdc-demos">
+            <figure>
+              <div class="case-video" data-case-video="manual">
+                <video
+                  tabindex="-1"
+                  muted
+                  playsinline
+                  disablepictureinpicture
+                  disableremoteplayback
+                  preload="none"
+                  width="1920"
+                  height="1080"
+                  poster="../assets/pdc-career/career-walkthrough.webp"
+                  aria-label="Recording from player selection to the first score of 180"
+                >
+                  <source
+                    src="../assets/pdc-career/career-walkthrough.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+                <button
+                  class="case-video-toggle"
+                  data-case-video-toggle
+                  type="button"
+                  aria-label="Play video"
+                  aria-pressed="false"
+                >
+                  <svg class="case-video-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4v16l13-8z" /></svg
+                  ><svg class="case-video-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+                  </svg>
+                </button>
+              </div>
+              <figcaption class="media-caption">
+                <span>FROM SELECTION TO PLAY</span>
+                <p>
+                  Choose a player and start your career. Advance to your first tournament,
+                  check your inbox for updates, and enter the event. See who you’ve drawn
+                  and start your match.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="story-section" id="rankings">
+          <div class="story-heading">
+            <span class="eyebrow">03 / THE SEASON</span>
+            <h2>
+              Earn your place.
+              <br />
+              Then
+              <em>defend it.</em>
+            </h2>
+            <p>
+              Rankings have consequences throughout the career. Prize money changes seeding
+              and event qualification, so an early exit can affect the next tournament. From
+              year three, money earned two years earlier drops away and has to be replaced
+              by new results.
+            </p>
+          </div>
+          <div class="pdc-screen-wide">
+            <figure class="pdc-screen">
+              <img
+                src="../assets/pdc-career/rankings.webp"
+                width="1920"
+                height="1080"
+                alt="Order of Merit showing the player roster, prize money and separate ranking and qualification tabs."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="media-caption">
+            <span>RANKING TO QUALIFICATION</span>
+            <p>
+              The opening ranking gives the career its starting order. Earned prize money
+              then changes positions, qualification and the tournament route.
+            </p>
+          </div>
+          <div class="pdc-season-rules">
+            <div>
+              <span>THE TWO-YEAR WINDOW</span>
+              <h3>A title is not permanent security.</h3>
+              <p>
+                A World Championship win in year one can carry a player up the ranking. When
+                that money expires in year three, a first-round exit can cause a steep fall.
+              </p>
+            </div>
+            <div>
+              <span>THE CAREER’S STAKES</span>
+              <h3>Stay inside the top 64.</h3>
+              <p>
+                In this career mode, finishing outside the top 64 after the second year of
+                holding a Tour Card ends the career. Consistent results matter beyond a
+                single good season.
+              </p>
+            </div>
+          </div>
+          <details class="pdc-scope">
+            <summary>
+              Tournament rules and current scope
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div>
+              <p>
+                The simulation follows the professional calendar, from every Players
+                Championship floor event and the European Tour to the Premier League and all
+                majors, including the World Grand Prix, Grand Slam, Players Championship
+                Finals and World Championship. It models event-specific ranking and
+                qualification requirements with a roster built around the PDC top 128.
+              </p>
+              <ul>
+                <li>
+                  <strong>European Tour:</strong>
+                  modelled qualification places are filled first; remaining places use
+                  randomly selected players from the available pool. Host-nation and other
+                  qualifier routes are simplified.
+                </li>
+                <li>
+                  <strong>World Championship:</strong>
+                  a 128-player field uses the available roster, without a separate
+                  international qualifier pool.
+                </li>
+                <li>
+                  <strong>Premier League:</strong>
+                  the game takes the top four and randomly selects four more from the
+                  remaining top-12 players.
+                </li>
+                <li>
+                  <strong>Current exclusions:</strong>
+                  World Cup of Darts and World Series events are outside the current player
+                  pool and are not included.
+                </li>
+              </ul>
+            </div>
+          </details>
+        </section>
+        <section class="story-section" id="inbox">
+          <div class="story-heading">
+            <span class="eyebrow">04 / THE INBOX</span>
+            <h2>
+              Stay in the loop.
+              <br />
+              <em>Across the season.</em>
+            </h2>
+            <p>
+              The inbox keeps the player informed as the career develops. Messages bring
+              tournament results, qualification updates and the Premier League announcement
+              together, with warnings when the player is at risk of losing their tour card.
+            </p>
+          </div>
+          <div class="pdc-screen-wide">
+            <figure class="pdc-screen">
+              <img
+                src="../assets/pdc-career/inbox.webp"
+                width="1920"
+                height="1080"
+                alt="Career inbox with a message list on the left and an opened tournament message on the right."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="media-caption">
+            <span>CAREER UPDATES</span>
+            <p>
+              Messages connect the tournament schedule, results and qualification status
+              with the player’s next steps.
+            </p>
+          </div>
+        </section>
+        <section class="story-section" id="legacy">
+          <div class="story-heading">
+            <span class="eyebrow">05 / CAREER PROGRESS</span>
+            <h2>
+              A season ends.
+              <br />
+              <em>The story stays.</em>
+            </h2>
+            <p>
+              The game keeps the career’s history: titles, tournament winners and recorded
+              match results. Players can review their performance, build a trophy cabinet
+              and chase real-life records or records set by other players within their own
+              simulation.
+            </p>
+          </div>
+          <div class="pdc-career-gallery">
+            <figure class="pdc-screen" data-pdc-zoom tabindex="0">
+              <img
+                src="../assets/pdc-career/player-stats.webp"
+                width="1920"
+                height="1080"
+                alt="Player statistics with saved win-loss record, titles, highest ranking, earnings and milestone progress."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="pdc-screen" data-pdc-zoom tabindex="0">
+              <img
+                src="../assets/pdc-career/records.webp"
+                width="1920"
+                height="1080"
+                alt="Record book with in-game and real-life tabs, record holders and personal bests."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="pdc-screen" data-pdc-zoom tabindex="0">
+              <img
+                src="../assets/pdc-career/tournament-history.webp"
+                width="1920"
+                height="1080"
+                alt="Tournament history with season tabs and saved winners for each event."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="media-caption">
+            <span>STATS · RECORDS · HISTORY</span>
+            <p>
+              The overview, record book and season archive make progress visible over time.
+              The win-loss record reflects saved match results.
+            </p>
+          </div>
+        </section>
+        <section class="story-section" id="build">
+          <div class="story-heading">
+            <span class="eyebrow">06 / DEVELOPMENT</span>
+            <h2>
+              One game.
+              <br />
+              <em>Connected systems.</em>
+            </h2>
+            <p>
+              I designed and developed the game as a solo project in 2026, using Electron,
+              TypeScript/TSX and CSS, with Vite for development. The challenge is keeping
+              match outcomes, calendar progress, ranking money and tournament eligibility
+              connected as the career advances.
+            </p>
+          </div>
+          <div class="takeaways">
+            <div>
+              <span>01 / GAMEPLAY</span>
+              <p>
+                Connected real throws and manual score entry with opponents adjusted to the
+                player’s level and the ranking.
+              </p>
+            </div>
+            <div>
+              <span>02 / SIMULATION</span>
+              <p>
+                Built the calendar, tournament progression, prize-money rankings and career
+                history into one ongoing game.
+              </p>
+            </div>
+            <div>
+              <span>03 / LEARNING</span>
+              <p>
+                A result changes more than a score. Long-term progression depends on those
+                changes carrying consistently into the next event and season.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+      <section class="next-case shell">
+        <span class="eyebrow">NEXT CASE STUDY</span>
+        <a href="app-design.html">
+          Breezd.
+          <span>↗</span>
+        </a>
+      </section>
+    </main>
+    <div class="pdc-screen-peek" data-pdc-screen-peek aria-hidden="true" hidden>
+      <img alt="" decoding="async" />
+    </div>
+    <footer class="footer shell" id="contact">
+      <div class="footer-top">
+        <span>
+          <span class="status-light" aria-hidden="true"></span>
+          Open to internship opportunities
+        </span>
+        <a href="mailto:deboeck07011@gmail.com">deboeck07011@gmail.com ↗</a>
+      </div>
+      <a class="talk" href="mailto:deboeck07011@gmail.com">
+        Let’s
+        <em>talk.</em>
+        <span>↗</span>
+      </a>
+      <div class="footer-bottom">
+        <span>© 2026 Jelle De Boeck</span>
+        <div>
+          <a
+            href="https://www.linkedin.com/in/jelle-de-boeck-11a98026a"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+          <a href="#">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

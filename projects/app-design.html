@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Breezd — App design | Jelle De Boeck</title>
+    <meta
+      name="description"
+      content="Breezd: a bachelor project combining a supportive mobile app and wearable prototype. Explore my UX research, interface design, branding and front-end work."
+    />
+    <meta name="theme-color" content="#101110" />
+    <link
+      rel="canonical"
+      href="https://jelledeboeck.github.io/projects/app-design.html"
+    />
+    <meta property="og:title" content="Breezd — App design | Jelle De Boeck" />
+    <meta
+      property="og:description"
+      content="Breezd: a bachelor project combining a supportive mobile app and wearable prototype. Explore my UX research, interface design, branding and front-end work."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://jelledeboeck.github.io/projects/app-design.html"
+    />
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/case-media.css" />
+    <link rel="stylesheet" href="../css/breezd-case.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/case-media.js" defer></script>
+    <script src="../js/breezd-case.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Breezd — App design | Jelle De Boeck",
+        "url": "https://jelledeboeck.github.io/projects/app-design.html",
+        "description": "Breezd: a bachelor project combining a supportive mobile app and wearable prototype. Explore my UX research, interface design, branding and front-end work.",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Jelle De Boeck"
+        }
+      }
+    </script>
+  </head>
+  <body class="project-page breezd-case">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="name" href="../index.html">Jelle De Boeck</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#work">
+          Work
+          <sup>03</sup>
+        </a>
+        <a href="../index.html#about">About</a>
+        <a class="nav-contact" href="mailto:deboeck07011@gmail.com">Contact ↗</a>
+      </nav>
+    </header>
+    <main id="main" class="case-main">
+      <header class="case-hero shell">
+        <a class="back-link" href="../index.html#work">← Selected work</a>
+        <div class="case-kicker">
+          <span>01 / BREEZD — APP DESIGN</span>
+          <span class="demo-label">CASE STUDY</span>
+        </div>
+        <h1>
+          Breathe Air.
+          <br />
+          You don’t need
+          <em>a Vape.</em>
+        </h1>
+        <p class="case-intro">
+          Breezd combines a mobile app with an optional wristband to help 15–21-year-olds
+          gradually cut down on vaping and eventually quit. Personal goals, progress
+          tracking and encouragement from friends support them along the way.
+        </p>
+        <dl class="case-facts">
+          <div>
+            <dt>ROLE</dt>
+            <dd>UX/UI Designer &amp; Front-end Developer</dd>
+          </div>
+          <div>
+            <dt>YEAR</dt>
+            <dd>2024 - 2025</dd>
+          </div>
+          <div>
+            <dt>DURATION</dt>
+            <dd>9 months</dd>
+          </div>
+          <div>
+            <dt>TOOLS</dt>
+            <dd>Figma, Maze, React Native, CSS</dd>
+          </div>
+        </dl>
+        <figure class="br-hero">
+          <img
+            class="br-hero-hand"
+            src="../assets/breezd/hero-hand.webp"
+            width="894"
+            height="1500"
+            alt="A hand holding a phone displaying the green Breezd welcome screen."
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="media-caption">
+          <span>THE CONCEPT</span>
+          <p>
+            Set a personal goal, log daily use and follow progress through statistics,
+            challenges and milestones. Track manually in the app, with an optional wearable
+            explored alongside it.
+          </p>
+        </div>
+      </header>
+      <nav class="case-contents" aria-label="On this page">
+        <a href="#brief">The brief</a>
+        <a href="#explore">Exploration</a>
+        <a href="#wordmark">Wordmark</a>
+        <a href="#system">The system</a>
+        <a href="#prototype">In motion</a>
+        <a href="#wristband">The wristband</a>
+        <a href="#refine">Refinement</a>
+      </nav>
+      <article class="story shell">
+        <section class="story-section" id="brief">
+          <div class="story-heading">
+            <span class="eyebrow">01 / THE BRIEF</span>
+            <h2>
+              Less pressure.
+              <br />
+              More
+              <em>motivation.</em>
+            </h2>
+            <p>
+              Vaping often happened in short, social and unplanned moments, making daily use
+              difficult to recognise. Through interviews, surveys and competitor research,
+              we explored how a visual, supportive app could help young people understand
+              those habits without feeling judged.
+            </p>
+          </div>
+          <div class="research-board">
+            <div class="research-note">
+              <span>CONTEXT</span>
+              <h3>Young people, real habits.</h3>
+              <p>
+                We focused on 15–21-year-olds who vape regularly. Our research explored
+                their routines, motivations and the social situations surrounding their use.
+              </p>
+              <i>↗</i>
+            </div>
+            <div class="research-note">
+              <span>FRICTION</span>
+              <h3>Awareness without judgement.</h3>
+              <p>
+                Conversations and competitor research suggested that formal, text-heavy
+                tools did not fit this audience. We needed an approach that felt
+                approachable and supportive.
+              </p>
+              <i>↗</i>
+            </div>
+            <div class="research-note">
+              <span>OPPORTUNITY</span>
+              <h3>Progress at your own pace.</h3>
+              <p>
+                Users choose their own goals and review their progress. Challenges, badges
+                and support from friends were designed to encourage small steps rather than
+                demand an immediate change.
+              </p>
+              <i>↗</i>
+            </div>
+          </div>
+          <div class="media-caption">
+            <span>RESEARCH</span>
+            <p>
+              Our team combined interviews, surveys and competitor analysis, then developed
+              two personas to guide the tone of voice, feature priorities and design
+              decisions.
+            </p>
+          </div>
+        </section>
+        <section class="story-section" id="explore">
+          <div class="story-heading">
+            <span class="eyebrow">02 / EXPLORATION</span>
+            <h2>
+              Find the structure.
+              <br />
+              Then add
+              <em>the detail.</em>
+            </h2>
+            <p>
+              We mapped the main journeys and used MoSCoW prioritisation to define the core
+              features. I worked from wireframes towards connected, high-fidelity flows in
+              Figma. These early screens explore how to make statistics, health milestones
+              and social progress easy to scan.
+            </p>
+          </div>
+          <div
+            class="br-wireframes"
+            tabindex="0"
+            role="region"
+            aria-label="Three early Breezd wireframes"
+          >
+            <figure>
+              <img
+                src="../assets/breezd/wireframe-stats.webp"
+                width="804"
+                height="1748"
+                alt="Statistics wireframe with period tabs and a daily use bar chart."
+                loading="lazy"
+              />
+              <figcaption>Statistics</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/breezd/wireframe-health.webp"
+                width="804"
+                height="1748"
+                alt="Health milestones wireframe showing a list of progress stages."
+                loading="lazy"
+              />
+              <figcaption>Health milestones</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/breezd/wireframe-leaderboard.webp"
+                width="804"
+                height="1748"
+                alt="Leaderboard wireframe with rankings, friend avatars and a highlighted user row."
+                loading="lazy"
+              />
+              <figcaption>Leaderboards</figcaption>
+            </figure>
+          </div>
+          <div class="media-caption">
+            <span>EARLY STRUCTURE</span>
+            <p>
+              Working in greyscale kept the focus on hierarchy and screen structure. The
+              flows continued to evolve through team reviews, prototyping and usability
+              feedback.
+            </p>
+          </div>
+        </section>
+        <section class="story-section" id="wordmark">
+          <div class="story-heading">
+            <span class="eyebrow">03 / WORDMARK</span>
+            <h2>Breezd wordmark</h2>
+            <p>
+              A narrow gap splits each e into two shades of green, suggesting a breeze
+              through the wordmark.
+            </p>
+          </div>
+          <figure class="br-wordmark">
+            <img
+              src="../assets/breezd/logo.webp"
+              width="1058"
+              height="252"
+              alt="Breezd wordmark with a horizontal gap running through both e’s."
+              loading="lazy"
+            />
+          </figure>
+        </section>
+        <section class="story-section" id="system">
+          <div class="story-heading">
+            <span class="eyebrow">04 / THE SYSTEM</span>
+            <h2>
+              One identity.
+              <br />
+              Many
+              <em>small details.</em>
+            </h2>
+            <p>
+              I helped shape Breezd’s visual identity and built the Figma component library.
+              Poppins, a fresh green and rounded components set a friendly tone. Shared
+              spacing, variants and feedback states gave us a consistent reference as the
+              interface moved into code.
+            </p>
+          </div>
+          <div class="br-system" aria-label="Breezd design system preview">
+            <div class="br-system-overview">
+              <section class="br-system-type" aria-labelledby="br-system-type-title">
+                <h3 class="br-system-label" id="br-system-type-title">Typography</h3>
+                <p class="br-system-glyph" aria-hidden="true">Aa</p>
+                <p class="br-system-font-name">Poppins</p>
+                <p class="br-system-type-note">
+                  A friendly voice.
+                  <br />
+                  A clear hierarchy.
+                </p>
+                <p class="br-system-weights">
+                  Regular
+                  <span>Semibold</span>
+                </p>
+              </section>
+
+              <section
+                class="br-system-components"
+                lang="nl"
+                aria-labelledby="br-system-components-title"
+              >
+                <h3 class="br-system-label" lang="en" id="br-system-components-title">
+                  Component details
+                </h3>
+                <label class="br-system-field-label" for="br-system-email">
+                  E-mailadres
+                </label>
+                <input
+                  class="br-system-input"
+                  id="br-system-email"
+                  type="email"
+                  placeholder="jij@voorbeeld.be"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="br-system-sample-note"
+                />
+                <button class="br-system-button" type="button" data-br-system-action>
+                  Doorgaan
+                </button>
+                <div
+                  class="br-system-success"
+                  role="status"
+                  aria-live="polite"
+                  data-br-system-notice
+                >
+                  <svg class="br-system-check" viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="10" fill="#F5F5F5" />
+                    <path
+                      d="m5.5 10 3 3 6-6"
+                      fill="none"
+                      stroke="#29A86E"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>Gelukt!</span>
+                  <svg class="br-system-close-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="m5 5 10 10M15 5 5 15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <p class="br-system-sample-note" lang="en" id="br-system-sample-note">
+                  Try the components. This preview does not submit your details.
+                </p>
+              </section>
+
+              <section class="br-system-colours" aria-labelledby="br-system-colours-title">
+                <h3 class="br-system-label" id="br-system-colours-title">
+                  Primary palette
+                </h3>
+                <div class="br-system-swatch br-system-swatch-green">
+                  <span class="br-system-colour-chip" aria-hidden="true"></span>
+                  <div>
+                    <span>Green</span>
+                    <code>#29A86E</code>
+                  </div>
+                </div>
+                <div class="br-system-swatch br-system-swatch-black">
+                  <span class="br-system-colour-chip" aria-hidden="true"></span>
+                  <div>
+                    <span>Black</span>
+                    <code>#252525</code>
+                  </div>
+                </div>
+                <div class="br-system-swatch br-system-swatch-white">
+                  <span class="br-system-colour-chip" aria-hidden="true"></span>
+                  <div>
+                    <span>White</span>
+                    <code>#FEFEFE</code>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="br-system-footer">
+              <p>A shared library of colour, typography and reusable components.</p>
+              <a
+                class="br-system-figma"
+                href="https://www.figma.com/design/iabHxOzg1enoz2H9ByhdBc/BachelorproefDesignFigmaFileGroep5?node-id=406-3695"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View design system in Figma (opens in a new tab)"
+              >
+                View design system in Figma
+              </a>
+            </div>
+          </div>
+
+          <div class="media-caption">
+            <span>DESIGN FOUNDATION</span>
+            <p>
+              A small selection from the system. The full Figma library includes the type
+              scale, spacing, inputs, toggles, tabs and loading, empty, error and success
+              states.
+            </p>
+          </div>
+          <div class="br-sidekick-intro">
+            <span class="eyebrow">A LITTLE CHARACTER GOES A LONG WAY</span>
+            <h3>
+              A sidekick for
+              <br />
+              <em>every step.</em>
+            </h3>
+            <p>
+              I developed illustrations that give the app a recognisable, supportive voice.
+              The same leaf character welcomes users, celebrates savings and makes empty and
+              error states feel more approachable.
+            </p>
+          </div>
+          <div class="br-sidekicks">
+            <figure>
+              <img
+                src="../assets/breezd/sidekick-welcome.webp"
+                width="590"
+                height="768"
+                loading="lazy"
+                alt="Breezd’s friendly leaf sidekick waving hello."
+              />
+            </figure>
+            <figure>
+              <img
+                src="../assets/breezd/sidekick-growth.webp"
+                width="800"
+                height="686"
+                loading="lazy"
+                alt="The sidekick running towards a sign marked Groei, meaning growth."
+              />
+            </figure>
+            <figure>
+              <img
+                src="../assets/breezd/sidekick-savings.webp"
+                width="765"
+                height="800"
+                loading="lazy"
+                alt="The sidekick putting a coin into a holiday savings jar."
+              />
+            </figure>
+            <figure>
+              <img
+                src="../assets/breezd/sidekick-empty.webp"
+                width="800"
+                height="799"
+                loading="lazy"
+                alt="The sidekick waiting alone on a leaderboard podium."
+              />
+            </figure>
+            <figure>
+              <img
+                src="../assets/breezd/sidekick-error.webp"
+                width="721"
+                height="800"
+                loading="lazy"
+                alt="The sidekick holding two disconnected plugs beneath a question mark."
+              />
+            </figure>
+          </div>
+          <details class="br-shirt">
+            <summary>
+              <span>Beyond the screen</span>
+              <span>
+                A T-shirt for our final presentation
+                <i aria-hidden="true">+</i>
+              </span>
+            </summary>
+            <div class="br-shirt-content">
+              <div>
+                <h3>Wear the identity.</h3>
+                <p>
+                  For our bachelor presentation, we brought the branding onto a T-shirt,
+                  with the Breezd wordmark on the front and our sidekick and slogan on the
+                  back.
+                </p>
+              </div>
+              <div class="case-video" data-case-video="loop">
+                <video
+                  loop
+                  muted
+                  playsinline
+                  disablepictureinpicture
+                  disableremoteplayback
+                  preload="none"
+                  width="720"
+                  height="1280"
+                  poster="../assets/breezd/shirt-showcase.webp"
+                  aria-label="Breezd presentation T-shirt, front and back"
+                >
+                  <source src="../assets/breezd/shirt-showcase.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </details>
+        </section>
+        <section class="story-section" id="prototype">
+          <div class="story-heading">
+            <span class="eyebrow">05 / IN MOTION</span>
+            <h2>
+              From the first hello
+              <br />
+              to
+              <em>everyday progress.</em>
+            </h2>
+            <p>
+              The experience brings goals, manual puff tracking, savings challenges and
+              social features together. I translated the interface into front-end code with
+              the team. These recordings show the journeys and interaction details we
+              designed, from onboarding to exploring progress.
+            </p>
+          </div>
+          <div class="br-app-demos">
+            <figure class="br-app-demo">
+              <div class="br-demo-top">
+                <span>01 / GETTING STARTED</span>
+                <span>00:43</span>
+              </div>
+              <div class="br-phone-stage">
+                <div class="case-video" data-case-video="manual">
+                  <video
+                    tabindex="-1"
+                    muted
+                    playsinline
+                    disablepictureinpicture
+                    disableremoteplayback
+                    preload="none"
+                    width="488"
+                    height="996"
+                    poster="../assets/breezd/login-flow.webp"
+                    aria-label="Breezd registration and onboarding walkthrough"
+                  >
+                    <source src="../assets/breezd/login-flow.mp4" type="video/mp4" />
+                  </video>
+                  <button
+                    class="case-video-toggle"
+                    data-case-video-toggle
+                    type="button"
+                    aria-label="Play video"
+                    aria-pressed="false"
+                  >
+                    <svg class="case-video-play" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4v16l13-8z" /></svg
+                    ><svg class="case-video-pause" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <figcaption>
+                <h3>A welcoming first step.</h3>
+                <p>
+                  From creating an account to the wristband connection step and the home
+                  screen. The sidekick introduces Breezd’s tone while the flow guides users
+                  through the essentials.
+                </p>
+              </figcaption>
+            </figure>
+            <figure class="br-app-demo">
+              <div class="br-demo-top">
+                <span>02 / APP WALKTHROUGH</span>
+                <span>02:19</span>
+              </div>
+              <div class="br-phone-stage">
+                <div class="case-video" data-case-video="manual">
+                  <video
+                    tabindex="-1"
+                    muted
+                    playsinline
+                    disablepictureinpicture
+                    disableremoteplayback
+                    preload="none"
+                    width="488"
+                    height="996"
+                    poster="../assets/breezd/live-preview.webp"
+                    aria-label="Breezd app walkthrough showing goals, challenges, statistics, leaderboards and profile"
+                  >
+                    <source src="../assets/breezd/live-preview.mp4" type="video/mp4" />
+                  </video>
+                  <button
+                    class="case-video-toggle"
+                    data-case-video-toggle
+                    type="button"
+                    aria-label="Play video"
+                    aria-pressed="false"
+                  >
+                    <svg class="case-video-play" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4v16l13-8z" /></svg
+                    ><svg class="case-video-pause" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <figcaption>
+                <h3>See the details in context.</h3>
+                <p>
+                  Explore goals, challenges, statistics, leaderboards and the profile.
+                  Feedback, illustrations and component states connect the separate screens
+                  into a recognisable experience.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="story-section" id="wristband">
+          <div class="story-heading">
+            <span class="eyebrow">06 / THE WRISTBAND</span>
+            <h2>
+              An app.
+              <br />
+              And a
+              <em>physical companion.</em>
+            </h2>
+            <p>
+              Alongside the app, our team explored a wristband prototype using motion and
+              sound sensors to recognise vaping gestures. It introduced a connected way to
+              track use, while manual entry kept the app usable without the wearable.
+            </p>
+          </div>
+          <div class="br-wearable">
+            <div class="br-wearable-copy">
+              <span class="br-overline">FROM INTERFACE TO OBJECT</span>
+              <h3>
+                Make the connection
+                <br />
+                <em>feel clear.</em>
+              </h3>
+              <p>
+                The app’s onboarding includes the connection step, bringing the physical
+                prototype into the same experience. The recording shows the wristband
+                itself, including its display and indicators.
+              </p>
+              <div class="br-wearable-facts">
+                <div>
+                  <span>IN THE APP</span>
+                  <p>Manual tracking and a guided wristband connection flow.</p>
+                </div>
+                <div>
+                  <span>IN THE PROTOTYPE</span>
+                  <p>Motion and sound sensing, a small display and a wearable enclosure.</p>
+                </div>
+              </div>
+            </div>
+            <figure>
+              <div class="case-video" data-case-video="manual">
+                <video
+                  tabindex="-1"
+                  muted
+                  playsinline
+                  disablepictureinpicture
+                  disableremoteplayback
+                  preload="none"
+                  width="720"
+                  height="1280"
+                  poster="../assets/breezd/wristband-demo.webp"
+                  aria-label="Silent demonstration of the Breezd wristband prototype"
+                >
+                  <source src="../assets/breezd/wristband-demo.mp4" type="video/mp4" />
+                </video>
+                <button
+                  class="case-video-toggle"
+                  data-case-video-toggle
+                  type="button"
+                  aria-label="Play video"
+                  aria-pressed="false"
+                >
+                  <svg class="case-video-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4v16l13-8z" /></svg
+                  ><svg class="case-video-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+                  </svg>
+                </button>
+              </div>
+              <figcaption>WRISTBAND DEMONSTRATION · 00:52</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="story-section" id="refine">
+          <div class="story-heading">
+            <span class="eyebrow">07 / REFINEMENT</span>
+            <h2>
+              Build. Test.
+              <br />
+              <em>Make it clearer.</em>
+            </h2>
+            <p>
+              The project developed across both the interface and the physical prototype.
+              The wristband moved from an exposed electronics assembly towards a more
+              enclosed, wearable form. In the app, user feedback helped us improve
+              discoverability and make interactions easier to understand.
+            </p>
+          </div>
+          <div class="br-comparison">
+            <figure>
+              <div class="br-compare-label">
+                <span>01 / BEFORE</span>
+                <span>Exploring the hardware</span>
+              </div>
+              <div class="br-compare-image">
+                <img
+                  src="../assets/breezd/wristband-before.webp"
+                  width="1244"
+                  height="1400"
+                  alt="Early wristband prototype with exposed circuit boards, wires and a separate battery."
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                An early assembly used to explore the electronics, sensor setup and
+                placement on a wrist strap.
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="br-compare-label">
+                <span>02 / AFTER</span>
+                <span>Bringing it together</span>
+              </div>
+              <div class="br-compare-image">
+                <img
+                  src="../assets/breezd/wristband-after.webp"
+                  width="909"
+                  height="1400"
+                  alt="Later Breezd wristband prototype with a green enclosure, screen and black wrist strap."
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                A green enclosure brings the components together, with the display and
+                controls accessible from the outside.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="br-testing">
+            <div class="br-testing-intro">
+              <span class="eyebrow">LEARNING FROM AN EARLIER UI</span>
+              <h3>
+                Completion is only
+                <br />
+                <em>part of the story.</em>
+              </h3>
+              <p>
+                We tested an early version of the app in two Maze studies with 25 and 21
+                participants. In the first study, every task reached at least 96%
+                completion, but written feedback showed where participants got stuck. We
+                used that feedback to make scrollable content easier to discover and badge
+                details easier to access.
+              </p>
+            </div>
+            <div class="br-findings">
+              <article>
+                <span>01 / DISCOVERABILITY</span>
+                <h4>Show there is more below.</h4>
+                <p>
+                  Some participants missed challenges or did not realise the home screen
+                  could scroll. We reduced the space between sections so the next heading
+                  remained visible.
+                </p>
+              </article>
+              <article>
+                <span>02 / EXPECTED INTERACTIONS</span>
+                <h4>Make badges directly tappable.</h4>
+                <p>
+                  Participants expected to open badge details from their profile. We added
+                  the same detail pop-up available in the full badge overview.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="story-section" id="outcome">
+          <div class="story-heading">
+            <span class="eyebrow">08 / REFLECTION</span>
+            <h2>
+              From shared research
+              <br />
+              to a
+              <em>working prototype.</em>
+            </h2>
+            <p>
+              I developed Breezd with Andres Cochez and Jonas Van Roy for our bachelor
+              project in Digital Experience Design. We shared research and testing, while my
+              main focus was the Figma design, visual identity, design system and front-end
+              implementation. The result brought together an interactive prototype, a coded
+              app and the team’s wristband prototype, with usability feedback guiding
+              revisions throughout.
+            </p>
+          </div>
+          <div class="takeaways">
+            <div>
+              <span>01 / CONTRIBUTION</span>
+              <p>
+                Wireframes, high-fidelity flows, a reusable design system and UI visuals,
+                carried through into React Native screens.
+              </p>
+            </div>
+            <div>
+              <span>02 / LEARNING</span>
+              <p>
+                A task can be completed while useful features remain unnoticed. Testing
+                taught me to look beyond completion rates and pay attention to
+                discoverability.
+              </p>
+            </div>
+            <div>
+              <span>03 / NEXT STEP</span>
+              <p>
+                Test the revised flows over a longer period, especially manual tracking and
+                everyday engagement. Our usability studies did not establish a long-term
+                reduction in vaping.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+      <section class="next-case shell">
+        <span class="eyebrow">NEXT CASE STUDY</span>
+        <a href="rebrand.html">
+          Matchday.
+          <span>↗</span>
+        </a>
+      </section>
+    </main>
+    <footer class="footer shell" id="contact">
+      <div class="footer-top">
+        <span>
+          <span class="status-light" aria-hidden="true"></span>
+          Open to internship opportunities
+        </span>
+        <a href="mailto:deboeck07011@gmail.com">deboeck07011@gmail.com ↗</a>
+      </div>
+      <a class="talk" href="mailto:deboeck07011@gmail.com">
+        Let’s
+        <em>talk.</em>
+        <span>↗</span>
+      </a>
+      <div class="footer-bottom">
+        <span>© 2026 Jelle De Boeck</span>
+        <div>
+          <a
+            href="https://www.linkedin.com/in/jelle-de-boeck-11a98026a"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+          <a href="#">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

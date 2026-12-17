@@ -1,0 +1,77 @@
+/* The recording contains its own phone frame; reuse the original hero sway. */
+.hero-demo[data-breezd-hero] .breezd-hero-phone {
+  position: relative;
+  width: 240px;
+  aspect-ratio: 436 / 948;
+  overflow: hidden;
+  border-radius: 10.2% / 4.7%;
+  background: #252b27;
+  animation-play-state: paused;
+}
+.hero-demo[data-breezd-hero].is-playing .breezd-hero-phone {
+  animation-play-state: running;
+}
+.breezd-hero-phone video,
+.breezd-hero-phone img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.breezd-hero-phone img {
+  z-index: 1;
+}
+.hero-demo[data-breezd-hero].is-video-ready .breezd-hero-phone img {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-demo[data-breezd-hero] .breezd-hero-phone {
+    transform: rotate(6deg);
+  }
+}
+
+/* Hand-held Breezd recording; the captured mint fills the tile. */
+.project-app[data-breezd-preview] .stage-app {
+  background: #c5e6d8;
+}
+.project-app[data-breezd-preview] .breezd-preview {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  overflow: hidden;
+  transform: translateY(0) rotate(0deg);
+  transform-origin: center;
+  transition: transform 0.8s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  pointer-events: none;
+}
+.project-app[data-breezd-preview] .breezd-preview video,
+.project-app[data-breezd-preview] .breezd-preview img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 37% center;
+}
+.project-app[data-breezd-preview] .breezd-preview img {
+  z-index: 1;
+  opacity: 1;
+}
+.project-app[data-breezd-preview].is-video-ready .breezd-preview img {
+  opacity: 0;
+}
+.project-app[data-breezd-preview].is-preview-active .breezd-preview {
+  transform: translateY(0) rotate(-2deg) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-app[data-breezd-preview] .breezd-preview,
+  .project-app[data-breezd-preview].is-preview-active .breezd-preview {
+    transform: none;
+    transition: none;
+  }
+}
