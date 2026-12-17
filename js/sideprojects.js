@@ -97,37 +97,31 @@
       top: `${top}px`,
     });
   };
+  const canAdvanceSlideshow = () => !fine.matches || !reduced.matches;
   const startSlideshow = (panel) => {
     const slides = [...panel.querySelectorAll("[data-sp-slide]")];
+    if (slides.length < 2) return;
     slides.forEach((image) => {
-      if (!image.src && image.dataset.src) image.src = image.dataset.src;
+      if (!image.hasAttribute("src") && image.dataset.src) image.src = image.dataset.src;
     });
     const ticket = generation;
-    const advance = async () => {
+    const advance = () => {
       if (
         ticket !== generation ||
-        active?.dataset.sideproject !== "moreconnect" ||
-        reduced.matches ||
+        !isOpen(panel) ||
+        !canAdvanceSlideshow() ||
         document.hidden
       )
         return;
-      const next = (slideIndex + 1) % slides.length;
-      const image = slides[next];
-      try {
-        await image.decode();
-      } catch {
-        if (ticket === generation) {
-          slideIndex = next;
-          timer = setTimeout(advance, 1200);
-        }
+      let next = (slideIndex + 1) % slides.length;
+      // Keep the current image visible while the next file loads, and skip failed files.
+      while (next !== slideIndex && slides[next].complete && !slides[next].naturalWidth) {
+        next = (next + 1) % slides.length;
+      }
+      if (next === slideIndex || !slides[next].complete) {
+        timer = setTimeout(advance, 250);
         return;
       }
-      if (
-        ticket !== generation ||
-        active?.dataset.sideproject !== "moreconnect" ||
-        reduced.matches
-      )
-        return;
       slides.forEach((slide, index) =>
         slide.classList.toggle("is-current", index === next),
       );
@@ -181,7 +175,7 @@
     if (video) {
       showPoster(panel);
       startVideo(panel, video);
-    } else if (!reduced.matches) startSlideshow(panel);
+    } else if (canAdvanceSlideshow()) startSlideshow(panel);
   };
   const sync = () => {
     const row = wanted();
