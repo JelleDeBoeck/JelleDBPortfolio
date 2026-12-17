@@ -5,21 +5,33 @@
   document.querySelectorAll("[data-pdc-preview]").forEach((link) => {
     const video = link.querySelector("video");
     if (!video) return;
+    const control = link.parentElement.querySelector("[data-home-play-toggle]");
     video.muted = true;
     video.defaultMuted = true;
     let hovered = false;
     let inView = true;
     let requested = false;
     let generation = 0;
+    let manual = false;
     const wanted = () =>
       inView &&
       !document.hidden &&
-      !reduced.matches &&
-      (hovered || link.matches(":focus-visible"));
+      (fine.matches
+        ? !reduced.matches && (hovered || link.matches(":focus-visible"))
+        : manual);
+    const showPlaying = (playing) => {
+      control?.classList.toggle("is-playing", playing);
+      control?.setAttribute(
+        "aria-label",
+        `${playing ? "Pause" : "Play"} PDC Career Mode preview`,
+      );
+    };
     const reset = () => {
       generation += 1;
       requested = false;
+      manual = false;
       link.classList.remove("is-pdc-active", "is-pdc-ready");
+      showPlaying(false);
       video.pause();
       if (video.readyState > 0 && video.currentTime !== 0) {
         try {
@@ -37,7 +49,7 @@
       if (requested) return;
       requested = true;
       const ticket = ++generation;
-      link.classList.add("is-pdc-active");
+      if (fine.matches) link.classList.add("is-pdc-active");
       const play = video.play();
       if (play && typeof play.then === "function") {
         play
@@ -49,14 +61,31 @@
           });
       }
     };
+    control?.addEventListener("click", () => {
+      if (control.classList.contains("is-playing")) {
+        reset();
+        return;
+      }
+      inView = true;
+      manual = true;
+      sync();
+    });
+    if (control) control.hidden = fine.matches;
     video.addEventListener("playing", () => {
-      if (wanted()) link.classList.add("is-pdc-ready");
-      else reset();
+      if (!wanted()) {
+        reset();
+        return;
+      }
+      link.classList.add("is-pdc-ready");
+      showPlaying(true);
     });
     video.addEventListener("loadedmetadata", () => {
       if (!wanted()) reset();
     });
     video.addEventListener("error", reset);
+    video.addEventListener("pause", () => {
+      if (!fine.matches && video.paused && requested) reset();
+    });
     link.addEventListener("pointerenter", (event) => {
       hovered = event.pointerType !== "touch" && fine.matches;
       sync();
@@ -82,6 +111,8 @@
     });
     reduced.addEventListener("change", sync);
     fine.addEventListener("change", () => {
+      if (control) control.hidden = fine.matches;
+      reset();
       hovered = fine.matches && link.matches(":hover");
       sync();
     });

@@ -108,6 +108,29 @@
 .sideproject-panel.is-video-ready .sideproject-poster {
   opacity: 0;
 }
+.sideproject-play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  background: #101110de;
+  color: #fff;
+}
+.sideproject-play::before {
+  content: "";
+  margin-left: 3px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid currentColor;
+}
 .sideproject-panel [data-sp-slide] {
   opacity: 0;
   transition: opacity 160ms ease;

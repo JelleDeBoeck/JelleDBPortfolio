@@ -14,6 +14,7 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
   const tapButtons = new Map();
+  const playButtons = new Map();
   let hovered = null;
   let tapped = null;
   let active = null;
@@ -22,6 +23,7 @@
   let generation = 0;
   let point = null;
   let slideIndex = 0;
+  let manualPlayback = false;
 
   const wanted = () => {
     if (dismissed || document.hidden) return null;
@@ -34,6 +36,7 @@
   };
   const stopMedia = () => {
     generation += 1;
+    manualPlayback = false;
     clearTimeout(timer);
     timer = null;
     videos.forEach((video) => {
@@ -45,6 +48,9 @@
           /* The poster covers a pending seek. */
         }
       }
+    });
+    playButtons.forEach((button) => {
+      button.hidden = true;
     });
     panels.forEach((panel) => panel.classList.remove("is-video-ready"));
     slides.forEach((image, index) => image.classList.toggle("is-current", index === 0));
@@ -130,6 +136,30 @@
     };
     timer = setTimeout(advance, 1200);
   };
+  const isOpen = (panel) =>
+    active?.dataset.sideproject === panel.dataset.spPanel && !panel.hidden;
+  const canPlayVideo = (panel) =>
+    isOpen(panel) && !document.hidden && (!reduced.matches || manualPlayback);
+  const showPoster = (panel) => {
+    panel.classList.remove("is-video-ready");
+    playButtons.get(panel).hidden = fine.matches || !isOpen(panel) || document.hidden;
+  };
+  const startVideo = (panel, video) => {
+    if (!canPlayVideo(panel)) return;
+    if (!video.src) video.src = video.dataset.src;
+    const ticket = generation;
+    // Keep this synchronous when called from a tap so the video can use its activation.
+    const play = video.play();
+    if (play?.then) {
+      play
+        .then(() => {
+          if (!canPlayVideo(panel)) video.pause();
+        })
+        .catch(() => {
+          if (ticket === generation && video.paused) showPoster(panel);
+        });
+    }
+  };
   const show = (row) => {
     if (active === row) {
       if (fine.matches) position(row);
@@ -147,30 +177,11 @@
       row.append(panel);
       tapButtons.get(row).setAttribute("aria-expanded", "true");
     }
-    if (reduced.matches) return;
     const video = panel.querySelector("video");
     if (video) {
-      video.muted = true;
-      video.defaultMuted = true;
-      if (!video.src) video.src = video.dataset.src;
-      const ticket = generation;
-      const play = video.play();
-      if (play?.then) {
-        play
-          .then(() => {
-            // A previous play promise must not pause a newer hover on the same row.
-            if (
-              active?.dataset.sideproject !== panel.dataset.spPanel ||
-              reduced.matches ||
-              document.hidden
-            )
-              video.pause();
-          })
-          .catch(() => {
-            if (ticket === generation) panel.classList.remove("is-video-ready");
-          });
-      }
-    } else startSlideshow(panel);
+      showPoster(panel);
+      startVideo(panel, video);
+    } else if (!reduced.matches) startSlideshow(panel);
   };
   const sync = () => {
     const row = wanted();
@@ -235,16 +246,32 @@
     const panel = video.closest("[data-sp-panel]");
     video.muted = true;
     video.defaultMuted = true;
-    video.addEventListener("playing", () => {
-      if (
-        active?.dataset.sideproject === panel.dataset.spPanel &&
-        !reduced.matches &&
-        !document.hidden
-      )
-        panel.classList.add("is-video-ready");
-      else video.pause();
+    video.playsInline = true;
+    const playButton = document.createElement("button");
+    playButton.className = "sideproject-play";
+    playButton.type = "button";
+    playButton.hidden = true;
+    playButton.setAttribute("aria-label", "Play preview");
+    playButton.addEventListener("click", () => {
+      if (fine.matches || !isOpen(panel)) return;
+      manualPlayback = true;
+      startVideo(panel, video);
     });
-    video.addEventListener("error", () => panel.classList.remove("is-video-ready"));
+    playButtons.set(panel, playButton);
+    panel.append(playButton);
+    video.addEventListener("playing", () => {
+      if (canPlayVideo(panel) && !video.paused) {
+        panel.classList.add("is-video-ready");
+        if (document.activeElement === playButton) {
+          tapButtons.get(active)?.focus({ preventScroll: true });
+        }
+        playButton.hidden = true;
+      } else video.pause();
+    });
+    video.addEventListener("pause", () => {
+      if (video.paused) showPoster(panel);
+    });
+    video.addEventListener("error", () => showPoster(panel));
   });
   const dismiss = () => {
     dismissed = true;

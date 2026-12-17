@@ -11,6 +11,7 @@
     const label = video.getAttribute("aria-label") || "video";
     let visible = false;
     let intended = false;
+    let manualOnly = !automatic;
     let requested = false;
     let generation = 0;
     video.controls = false;
@@ -27,10 +28,13 @@
       expanded() &&
       !leaving &&
       !document.hidden &&
-      (automatic ? !reduced.matches : intended);
+      !video.error &&
+      (intended || (automatic && !manualOnly && !reduced.matches));
     const updateButton = () => {
       if (!button) return;
       const playing = !video.paused && !video.ended;
+      if (automatic)
+        button.hidden = Boolean(video.error) || (!manualOnly && !reduced.matches);
       button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${label}`);
       button.setAttribute("aria-pressed", String(playing));
     };
@@ -57,8 +61,10 @@
           .then(() => {
             if (!wanted()) stop();
           })
-          .catch(() => {
-            if (ticket === generation) stop();
+          .catch((error) => {
+            if (ticket !== generation) return;
+            if (automatic && error.name !== "AbortError") manualOnly = true;
+            stop();
           });
       }
     };
@@ -72,6 +78,7 @@
       players.forEach((other) => {
         if (other !== player && !other.automatic) other.stop();
       });
+      manualOnly = true;
       intended = true;
       // The button is only clickable when the recording is on screen.
       visible = true;
@@ -87,6 +94,10 @@
       updateButton();
     });
     video.addEventListener("pause", () => {
+      if (automatic && requested && video.paused && !video.ended) {
+        manualOnly = true;
+        stop();
+      }
       frame.classList.remove("is-playing");
       updateButton();
     });

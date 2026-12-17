@@ -9,20 +9,14 @@
       content="Digital Experience Design portfolio of Jelle De Boeck. Explore interactive templates for app design, brand identity, and desktop experiences."
     />
     <meta name="theme-color" content="#101110" />
-    <link
-      rel="canonical"
-      href="https://jelledeboeck.github.io/"
-    />
+    <link rel="canonical" href="https://jelledeboeck.github.io/" />
     <meta property="og:title" content="Jelle De Boeck — Designer &amp; creative thinker" />
     <meta
       property="og:description"
       content="Digital Experience Design portfolio of Jelle De Boeck. Explore interactive templates for app design, brand identity, and desktop experiences."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://jelledeboeck.github.io/"
-    />
+    <meta property="og:url" content="https://jelledeboeck.github.io/" />
     <link rel="icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/breezd-home.css" />
@@ -80,27 +74,36 @@
           </p>
         </div>
         <div class="hero-demo" data-breezd-hero aria-label="Breezd app animation">
-          <div class="breezd-hero-phone hero-phone" aria-hidden="true">
-            <video
-              src="assets/breezd/home-preview.mp4"
-              poster="assets/breezd/home-preview.webp"
-              width="436"
-              height="948"
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              disablepictureinpicture
-              disableremoteplayback
-              tabindex="-1"
-            ></video>
-            <img
-              src="assets/breezd/home-preview.webp"
-              width="436"
-              height="948"
-              alt=""
-              decoding="async"
-            />
+          <div class="breezd-hero-frame">
+            <div class="breezd-hero-phone hero-phone" aria-hidden="true">
+              <video
+                src="assets/breezd/home-preview.mp4"
+                poster="assets/breezd/home-preview.webp"
+                width="436"
+                height="948"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                disableremoteplayback
+                tabindex="-1"
+              ></video>
+              <img
+                src="assets/breezd/home-preview.webp"
+                width="436"
+                height="948"
+                alt=""
+                decoding="async"
+              />
+            </div>
+            <button
+              class="home-preview-toggle"
+              type="button"
+              data-home-play-toggle
+              aria-label="Play Breezd app animation"
+              hidden
+            ></button>
           </div>
         </div>
         <div class="hero-facts">
@@ -124,45 +127,54 @@
           <p>From brand identities to interactive experiences.</p>
         </div>
         <div class="work-grid">
-          <a
-            class="project-link project-app"
-            data-breezd-preview
-            href="projects/app-design.html"
-          >
-            <div class="stage stage-app">
-              <!-- Hand-held animation supplied for this tile; hero animation remains separate. -->
-              <div class="breezd-preview" aria-hidden="true">
-                <video
-                  src="assets/breezd/tile-preview.mp4"
-                  poster="assets/breezd/tile-preview.webp"
-                  width="1920"
-                  height="1080"
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  disablepictureinpicture
-                  disableremoteplayback
-                  tabindex="-1"
-                ></video>
-                <img
-                  src="assets/breezd/tile-preview.webp"
-                  width="1920"
-                  height="1080"
-                  alt=""
-                  decoding="async"
-                />
+          <div class="project-video-tile">
+            <a
+              class="project-link project-app"
+              data-breezd-preview
+              href="projects/app-design.html"
+            >
+              <div class="stage stage-app">
+                <!-- Hand-held animation supplied for this tile; hero animation remains separate. -->
+                <div class="breezd-preview" aria-hidden="true">
+                  <video
+                    src="assets/breezd/tile-preview.mp4"
+                    poster="assets/breezd/tile-preview.webp"
+                    width="1920"
+                    height="1080"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    disablepictureinpicture
+                    disableremoteplayback
+                    tabindex="-1"
+                  ></video>
+                  <img
+                    src="assets/breezd/tile-preview.webp"
+                    width="1920"
+                    height="1080"
+                    alt=""
+                    decoding="async"
+                  />
+                </div>
+                <span class="view-project">View project ↗</span>
               </div>
-              <span class="view-project">View project ↗</span>
-            </div>
-            <div class="project-caption">
-              <div>
-                <h3>Breezd.</h3>
-                <p>App design / UX & UI</p>
+              <div class="project-caption">
+                <div>
+                  <h3>Breezd.</h3>
+                  <p>App design / UX & UI</p>
+                </div>
+                <span>01 ↗</span>
               </div>
-              <span>01 ↗</span>
-            </div>
-          </a>
+            </a>
+            <button
+              class="home-preview-toggle"
+              type="button"
+              data-home-play-toggle
+              aria-label="Play Breezd project preview"
+              hidden
+            ></button>
+          </div>
           <a class="project-link project-brand md-project" href="projects/rebrand.html">
             <div class="stage stage-brand md-home-stage md-showcase">
               <div class="md-tile-composition" aria-hidden="true">
@@ -201,44 +213,53 @@
               <span>02 ↗</span>
             </div>
           </a>
-          <a
-            class="project-link project-desktop"
-            data-pdc-preview
-            href="projects/desktop-app.html"
-          >
-            <div class="stage stage-desktop">
-              <div class="pdc-preview-frame" aria-hidden="true">
-                <video
-                  src="assets/pdc-career/home-preview.mp4"
-                  poster="assets/pdc-career/home-preview.webp"
-                  width="1920"
-                  height="1080"
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  disablepictureinpicture
-                  disableremoteplayback
-                  tabindex="-1"
-                ></video>
-                <img
-                  src="assets/pdc-career/home-preview.webp"
-                  width="1920"
-                  height="1080"
-                  alt=""
-                  decoding="async"
-                />
+          <div class="project-video-tile project-desktop">
+            <a
+              class="project-link project-desktop"
+              data-pdc-preview
+              href="projects/desktop-app.html"
+            >
+              <div class="stage stage-desktop">
+                <div class="pdc-preview-frame" aria-hidden="true">
+                  <video
+                    src="assets/pdc-career/home-preview.mp4"
+                    poster="assets/pdc-career/home-preview.webp"
+                    width="1920"
+                    height="1080"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    disablepictureinpicture
+                    disableremoteplayback
+                    tabindex="-1"
+                  ></video>
+                  <img
+                    src="assets/pdc-career/home-preview.webp"
+                    width="1920"
+                    height="1080"
+                    alt=""
+                    decoding="async"
+                  />
+                </div>
+                <span class="view-project">View project ↗</span>
               </div>
-              <span class="view-project">View project ↗</span>
-            </div>
-            <div class="project-caption">
-              <div>
-                <h3>PDC - Career Mode.</h3>
-                <p>Desktop game / Career simulation</p>
+              <div class="project-caption">
+                <div>
+                  <h3>PDC - Career Mode.</h3>
+                  <p>Desktop game / Career simulation</p>
+                </div>
+                <span>03 ↗</span>
               </div>
-              <span>03 ↗</span>
-            </div>
-          </a>
+            </a>
+            <button
+              class="home-preview-toggle"
+              type="button"
+              data-home-play-toggle
+              aria-label="Play PDC Career Mode preview"
+              hidden
+            ></button>
+          </div>
         </div>
       </section>
       <section class="experiments shell" id="experiments">

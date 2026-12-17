@@ -1,7 +1,11 @@
 /* The recording contains its own phone frame; reuse the original hero sway. */
-.hero-demo[data-breezd-hero] .breezd-hero-phone {
+.breezd-hero-frame {
   position: relative;
   width: 240px;
+}
+.hero-demo[data-breezd-hero] .breezd-hero-phone {
+  position: relative;
+  width: 100%;
   aspect-ratio: 436 / 948;
   overflow: hidden;
   border-radius: 10.2% / 4.7%;
@@ -27,8 +31,62 @@
 .hero-demo[data-breezd-hero].is-video-ready .breezd-hero-phone img {
   opacity: 0;
 }
+.project-video-tile {
+  position: relative;
+  min-width: 0;
+}
+.home-preview-toggle {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  background: #141710eb;
+  border: 1px solid #ffffff52;
+  border-radius: 50%;
+}
+.breezd-hero-frame .home-preview-toggle {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.breezd-hero-frame .home-preview-toggle.is-playing {
+  top: auto;
+  bottom: 108px;
+  left: 14px;
+  transform: none;
+}
+.home-preview-toggle::before {
+  content: "";
+  width: 13px;
+  height: 14px;
+  margin-left: 2px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.home-preview-toggle.is-playing::before {
+  width: 11px;
+  margin-left: 0;
+  background: linear-gradient(
+    90deg,
+    currentColor 0 35%,
+    transparent 35% 65%,
+    currentColor 65%
+  );
+  clip-path: none;
+}
+.home-preview-toggle:focus-visible {
+  outline: 2px solid var(--purple, #c8b8ef);
+  outline-offset: 3px;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-demo[data-breezd-hero] .breezd-hero-phone {
+    animation: none;
     transform: rotate(6deg);
   }
 }
