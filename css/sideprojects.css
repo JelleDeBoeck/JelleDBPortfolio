@@ -138,29 +138,6 @@
 .sideproject-panel [data-sp-slide].is-current {
   opacity: 1;
 }
-.sideproject-panel.is-inline-preview[data-sp-panel="moreconnect"] {
-  display: flex;
-  gap: 14px;
-  aspect-ratio: auto;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-bottom: 8px;
-  border-radius: 0;
-  background: transparent;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-}
-.sideproject-panel.is-inline-preview[data-sp-panel="moreconnect"] [data-sp-slide] {
-  position: static;
-  flex: 0 0 86%;
-  width: 86%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 12px;
-  opacity: 1;
-  scroll-snap-align: start;
-  transition: none;
-}
 .sideproject-sr-only {
   position: absolute;
   width: 1px;

@@ -63,9 +63,6 @@
       panel.hidden = true;
       if (panel.parentElement !== peek) {
         panel.classList.remove("is-inline-preview");
-        panel.removeAttribute("tabindex");
-        panel.removeAttribute("role");
-        panel.removeAttribute("aria-label");
         peek.append(panel);
       }
     });
@@ -100,41 +97,31 @@
       top: `${top}px`,
     });
   };
-  const loadSlides = (panel) => {
-    const slides = [...panel.querySelectorAll("[data-sp-slide]")];
-    slides.forEach((image) => {
-      if (!image.src && image.dataset.src) image.src = image.dataset.src;
-    });
-    return slides;
-  };
+  const canAdvanceSlideshow = () => !fine.matches || !reduced.matches;
   const startSlideshow = (panel) => {
-    const slides = loadSlides(panel);
+    const slides = [...panel.querySelectorAll("[data-sp-slide]")];
+    if (slides.length < 2) return;
+    slides.forEach((image) => {
+      if (!image.hasAttribute("src") && image.dataset.src) image.src = image.dataset.src;
+    });
     const ticket = generation;
-    const advance = async () => {
+    const advance = () => {
       if (
         ticket !== generation ||
-        active?.dataset.sideproject !== "moreconnect" ||
-        reduced.matches ||
+        !isOpen(panel) ||
+        !canAdvanceSlideshow() ||
         document.hidden
       )
         return;
-      const next = (slideIndex + 1) % slides.length;
-      const image = slides[next];
-      try {
-        await image.decode();
-      } catch {
-        if (ticket === generation) {
-          slideIndex = next;
-          timer = setTimeout(advance, 1200);
-        }
+      let next = (slideIndex + 1) % slides.length;
+      // Keep the current image visible while the next file loads, and skip failed files.
+      while (next !== slideIndex && slides[next].complete && !slides[next].naturalWidth) {
+        next = (next + 1) % slides.length;
+      }
+      if (next === slideIndex || !slides[next].complete) {
+        timer = setTimeout(advance, 250);
         return;
       }
-      if (
-        ticket !== generation ||
-        active?.dataset.sideproject !== "moreconnect" ||
-        reduced.matches
-      )
-        return;
       slides.forEach((slide, index) =>
         slide.classList.toggle("is-current", index === next),
       );
@@ -188,13 +175,7 @@
     if (video) {
       showPoster(panel);
       startVideo(panel, video);
-    } else if (!fine.matches) {
-      loadSlides(panel);
-      panel.tabIndex = 0;
-      panel.setAttribute("role", "region");
-      panel.setAttribute("aria-label", "MoreConnect social designs");
-      panel.scrollLeft = 0;
-    } else if (!reduced.matches) startSlideshow(panel);
+    } else if (canAdvanceSlideshow()) startSlideshow(panel);
   };
   const sync = () => {
     const row = wanted();
@@ -310,10 +291,7 @@
     }
   };
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    const button = active?.contains(document.activeElement) ? tapButtons.get(active) : null;
-    dismiss();
-    button?.focus({ preventScroll: true });
+    if (event.key === "Escape") dismiss();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) dismiss();
